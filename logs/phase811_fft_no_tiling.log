@@ -1,0 +1,13 @@
+[fft] latent shape: B=1, C=24, T=12, H_lat=24, W_lat=24
+[fft] value stats: mean=0.0720, std=1.0912, |max|=3.9275
+
+[fft] pixel-space grid diagnostic (peak ratio at fx=1/p_px):
+   period_px fx_col_idx  col_ratio fy_row_idx  row_ratio
+          48         20      0.906         20      0.951
+          64         18      0.918         18      0.986
+          96         16      0.969         16      0.893
+         128         15      0.968         15      0.988
+         192         14      0.848         14      1.028
+
+[fft] col spectrum: Nyquist edge mean=1.2482e+02, mid-band (excl DC)=3.1785e+02, ratio nyq/mid=0.393
+[video-fft] h3_phase811_no_tiling_sample.mp4: col=0.983 row=1.057 2d(1/16, 1/16)=1.792 (n_frames=13)

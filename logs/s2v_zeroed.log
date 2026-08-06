@@ -1,0 +1,6 @@
+Loading weights:   0%|          | 0/422 [00:00<?, ?it/s]Loading weights: 100%|██████████| 422/422 [00:00<00:00, 26052.34it/s]
+step 0 tv=999.0 std=0.9894
+step 5 tv=937.0 std=0.9243
+step 10 tv=833.0 std=0.8286
+step 15 tv=624.0 std=0.7214
+saved /Users/kaede/movie/wang_wenchin/output/willy_wan_s2v_zeroed.mp4

@@ -1,0 +1,163 @@
+[2026-07-29 11:14:39] ======= Wan MLX bulk downloader starting (PID=40025) =======
+[2026-07-29 11:14:39] Free disk before: 339Gi
+[2026-07-29 11:14:39] ==========================================
+[2026-07-29 11:14:39] START Wan2.1-T2V-1.3B
+[2026-07-29 11:14:39]   repo:   Wan-AI/Wan2.1-T2V-1.3B
+[2026-07-29 11:14:39]   ckpt:   /Users/kaede/mlx-video/checkpoints/Wan2.1-T2V-1.3B
+[2026-07-29 11:14:39]   output: /Users/kaede/mlx-video/mlx-models/Wan2.1-T2V-1.3B-MLX
+[2026-07-29 11:14:39] ==========================================
+[2026-07-29 11:14:39] Downloading Wan-AI/Wan2.1-T2V-1.3B ...
+Still waiting to acquire lock on /Users/kaede/mlx-video/checkpoints/Wan2.1-T2V-1.3B/.cache/huggingface/.gitignore.lock (elapsed: 0.1 seconds)
+Still waiting to acquire lock on /Users/kaede/mlx-video/checkpoints/Wan2.1-T2V-1.3B/.cache/huggingface/.gitignore.lock (elapsed: 0.1 seconds)
+Still waiting to acquire lock on /Users/kaede/mlx-video/checkpoints/Wan2.1-T2V-1.3B/.cache/huggingface/.gitignore.lock (elapsed: 0.1 seconds)
+Still waiting to acquire lock on /Users/kaede/mlx-video/checkpoints/Wan2.1-T2V-1.3B/.cache/huggingface/.gitignore.lock (elapsed: 0.1 seconds)
+path=/Users/kaede/mlx-video/checkpoints/Wan2.1-T2V-1.3B
+[2026-07-29 11:17:05] Download OK:  16G
+[2026-07-29 11:17:05] Converting Wan2.1-T2V-1.3B -> MLX bf16 ...
+Auto-detected Wan2.1 checkpoint
+Converting transformer (single model)...
+  Saved 825 weight tensors to /Users/kaede/mlx-video/mlx-models/Wan2.1-T2V-1.3B-MLX/model.safetensors
+  Source config: dim=1536, layers=30, heads=12, type=t2v
+  Saved config to /Users/kaede/mlx-video/mlx-models/Wan2.1-T2V-1.3B-MLX/config.json
+Converting T5 encoder...
+  Saved 242 weight tensors to /Users/kaede/mlx-video/mlx-models/Wan2.1-T2V-1.3B-MLX/t5_encoder.safetensors
+Converting VAE (Wan2.1)...
+  Saved 194 weight tensors to /Users/kaede/mlx-video/mlx-models/Wan2.1-T2V-1.3B-MLX/vae.safetensors (float32)
+
+Conversion complete! Output: /Users/kaede/mlx-video/mlx-models/Wan2.1-T2V-1.3B-MLX
+[2026-07-29 11:17:38] Convert OK:  14G
+[2026-07-29 11:17:38] DONE Wan2.1-T2V-1.3B
+
+[2026-07-29 11:17:38] ==========================================
+[2026-07-29 11:17:38] START Wan2.2-TI2V-5B
+[2026-07-29 11:17:38]   repo:   Wan-AI/Wan2.2-TI2V-5B
+[2026-07-29 11:17:38]   ckpt:   /Users/kaede/mlx-video/checkpoints/Wan2.2-TI2V-5B
+[2026-07-29 11:17:38]   output: /Users/kaede/mlx-video/mlx-models/Wan2.2-TI2V-5B-MLX
+[2026-07-29 11:17:38] ==========================================
+[2026-07-29 11:17:38] Downloading Wan-AI/Wan2.2-TI2V-5B ...
+No local file found. Retrying..
+path=/Users/kaede/mlx-video/checkpoints/Wan2.2-TI2V-5B
+[2026-07-29 11:22:24] Download OK:  32G
+[2026-07-29 11:22:24] Converting Wan2.2-TI2V-5B -> MLX bf16 ...
+Auto-detected Wan2.2 checkpoint
+Converting transformer (single model)...
+  Saved 825 weight tensors to /Users/kaede/mlx-video/mlx-models/Wan2.2-TI2V-5B-MLX/model.safetensors
+  Source config: dim=3072, layers=30, heads=24, type=ti2v
+  Saved config to /Users/kaede/mlx-video/mlx-models/Wan2.2-TI2V-5B-MLX/config.json
+Converting T5 encoder...
+  Saved 242 weight tensors to /Users/kaede/mlx-video/mlx-models/Wan2.2-TI2V-5B-MLX/t5_encoder.safetensors
+Converting VAE (Wan2.2)...
+  Saved 196 weight tensors to /Users/kaede/mlx-video/mlx-models/Wan2.2-TI2V-5B-MLX/vae.safetensors (float32)
+
+Conversion complete! Output: /Users/kaede/mlx-video/mlx-models/Wan2.2-TI2V-5B-MLX
+[2026-07-29 11:22:56] Convert OK:  23G
+[2026-07-29 11:22:56] DONE Wan2.2-TI2V-5B
+
+[2026-07-29 11:22:56] ==========================================
+[2026-07-29 11:22:56] START Wan2.2-T2V-A14B
+[2026-07-29 11:22:56]   repo:   Wan-AI/Wan2.2-T2V-A14B
+[2026-07-29 11:22:56]   ckpt:   /Users/kaede/mlx-video/checkpoints/Wan2.2-T2V-A14B
+[2026-07-29 11:22:56]   output: /Users/kaede/mlx-video/mlx-models/Wan2.2-T2V-A14B-MLX
+[2026-07-29 11:22:56] ==========================================
+[2026-07-29 11:22:56] Downloading Wan-AI/Wan2.2-T2V-A14B ...
+path=/Users/kaede/mlx-video/checkpoints/Wan2.2-T2V-A14B
+[2026-07-29 11:40:11] Download OK: 118G
+[2026-07-29 11:40:11] Converting Wan2.2-T2V-A14B -> MLX bf16 ...
+Auto-detected Wan2.2 checkpoint
+Converting low-noise transformer...
+  Saved 1095 weight tensors to /Users/kaede/mlx-video/mlx-models/Wan2.2-T2V-A14B-MLX/low_noise_model.safetensors
+Converting high-noise transformer...
+  Saved 1095 weight tensors to /Users/kaede/mlx-video/mlx-models/Wan2.2-T2V-A14B-MLX/high_noise_model.safetensors
+  Saved config to /Users/kaede/mlx-video/mlx-models/Wan2.2-T2V-A14B-MLX/config.json
+Converting T5 encoder...
+  Saved 242 weight tensors to /Users/kaede/mlx-video/mlx-models/Wan2.2-T2V-A14B-MLX/t5_encoder.safetensors
+Converting VAE (Wan2.1)...
+  Saved 194 weight tensors to /Users/kaede/mlx-video/mlx-models/Wan2.2-T2V-A14B-MLX/vae.safetensors (float32)
+
+Conversion complete! Output: /Users/kaede/mlx-video/mlx-models/Wan2.2-T2V-A14B-MLX
+[2026-07-29 11:41:03] Convert OK:  64G
+[2026-07-29 11:41:03] DONE Wan2.2-T2V-A14B
+
+[2026-07-29 11:41:03] ==========================================
+[2026-07-29 11:41:03] START Wan2.2-I2V-A14B
+[2026-07-29 11:41:03]   repo:   Wan-AI/Wan2.2-I2V-A14B
+[2026-07-29 11:41:03]   ckpt:   /Users/kaede/mlx-video/checkpoints/Wan2.2-I2V-A14B
+[2026-07-29 11:41:03]   output: /Users/kaede/mlx-video/mlx-models/Wan2.2-I2V-A14B-MLX
+[2026-07-29 11:41:03] ==========================================
+[2026-07-29 11:41:03] Downloading Wan-AI/Wan2.2-I2V-A14B ...
+Still waiting to acquire lock on /Users/kaede/mlx-video/checkpoints/Wan2.2-I2V-A14B/.cache/huggingface/.gitignore.lock (elapsed: 0.1 seconds)
+Still waiting to acquire lock on /Users/kaede/mlx-video/checkpoints/Wan2.2-I2V-A14B/.cache/huggingface/.gitignore.lock (elapsed: 0.1 seconds)
+/Users/kaede/mlx-video/venv/lib/python3.12/site-packages/huggingface_hub/file_download.py:744: UserWarning: Not enough free disk space to download the file. The expected file size is: 9839.06 MB. The target location /Users/kaede/mlx-video/checkpoints/Wan2.2-I2V-A14B/.cache/huggingface/download/low_noise_model only has 8250.26 MB free disk space.
+  warnings.warn(
+/Users/kaede/mlx-video/venv/lib/python3.12/site-packages/huggingface_hub/file_download.py:744: UserWarning: Not enough free disk space to download the file. The expected file size is: 9839.06 MB. The target location /Users/kaede/mlx-video/checkpoints/Wan2.2-I2V-A14B/low_noise_model only has 8250.25 MB free disk space.
+  warnings.warn(
+Traceback (most recent call last):
+  File "/Users/kaede/mlx-video/venv/bin/hf", line 6, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/Users/kaede/mlx-video/venv/lib/python3.12/site-packages/huggingface_hub/cli/hf.py", line 128, in main
+    app()
+  File "/Users/kaede/mlx-video/venv/lib/python3.12/site-packages/click/core.py", line 1569, in __call__
+    return self.main(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kaede/mlx-video/venv/lib/python3.12/site-packages/click/core.py", line 1490, in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+  File "/Users/kaede/mlx-video/venv/lib/python3.12/site-packages/huggingface_hub/cli/_cli_utils.py", line 131, in invoke
+    return super().invoke(ctx)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/kaede/mlx-video/venv/lib/python3.12/site-packages/click/core.py", line 1970, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kaede/mlx-video/venv/lib/python3.12/site-packages/click/core.py", line 1353, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kaede/mlx-video/venv/lib/python3.12/site-packages/click/core.py", line 907, in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kaede/mlx-video/venv/lib/python3.12/site-packages/huggingface_hub/cli/_framework.py", line 365, in handler
+    return func(**call_kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/kaede/mlx-video/venv/lib/python3.12/site-packages/huggingface_hub/cli/download.py", line 225, in download
+    _print_result(run_download())
+                  ^^^^^^^^^^^^^^
+  File "/Users/kaede/mlx-video/venv/lib/python3.12/site-packages/huggingface_hub/cli/download.py", line 187, in run_download
+    return snapshot_download(
+           ^^^^^^^^^^^^^^^^^^
+  File "/Users/kaede/mlx-video/venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 88, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/kaede/mlx-video/venv/lib/python3.12/site-packages/huggingface_hub/_snapshot_download.py", line 514, in snapshot_download
+    hf_thread_map(
+  File "/Users/kaede/mlx-video/venv/lib/python3.12/site-packages/huggingface_hub/utils/tqdm.py", line 441, in hf_thread_map
+    results[future_to_index[future]] = future.result()
+                                       ^^^^^^^^^^^^^^^
+  File "/Users/kaede/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/kaede/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/Users/kaede/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kaede/mlx-video/venv/lib/python3.12/site-packages/huggingface_hub/_snapshot_download.py", line 494, in _inner_hf_hub_download
+    hf_hub_download(  # type: ignore
+  File "/Users/kaede/mlx-video/venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 88, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/kaede/mlx-video/venv/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 992, in hf_hub_download
+    return _hf_hub_download_to_local_dir(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kaede/mlx-video/venv/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1456, in _hf_hub_download_to_local_dir
+    _download_to_tmp_and_move(
+  File "/Users/kaede/mlx-video/venv/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1925, in _download_to_tmp_and_move
+    xet_get(
+  File "/Users/kaede/mlx-video/venv/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 563, in xet_get
+    with session.new_file_download_group(
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Task error: File reconstruction error: IO Error: No space left on device (os error 28)
+[2026-07-29 11:52:51] DOWNLOAD FAILED for Wan2.2-I2V-A14B (rc=1) - skipping convert
+[2026-07-29 11:52:51] ======= ALL DONE =======
+[2026-07-29 11:52:51] Free disk after: 1.9Gi
+[2026-07-29 11:52:51] Checkpoints total: 229G
+[2026-07-29 11:52:51] MLX models total:  101G

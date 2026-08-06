@@ -1,0 +1,37 @@
+╭──────────────────────────────────────────────╮
+│ 🎬 [DISTILLED] [A2V+I2V] 512x320 • 49 frames │
+╰──────────────────────────────────────────────╯
+Prompt: A middle-aged Asian doctor in medical office speaking to camera, 
+professional de...
+First image: willy_portrait.png (strength=1.0, frame=0)
+Audio: 51 latent frames @ 24000Hz
+Downloading LTX-2 model weights...
+/Users/kaede/mlx-video/venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py:189: UserWarning: The `resume_download` argument is deprecated and ignored in `snapshot_download`. Downloads always resume whenever possible.
+  warnings.warn(
+Fetching 49 files:   0%|          | 0/49 [00:00<?, ?it/s]Fetching 49 files: 100%|██████████| 49/49 [00:00<00:00, 3308.50it/s]
+Text encoder loaded successfully
+✓ Text encoder loaded
+✓ Transformer loaded
+Auto-detected STG blocks: [29] (model=2)
+✓ Audio encoded (51 frames from willy_voice_3s.wav)
+✓ VAE encoder loaded and image(s) encoded
+
+⚡ Stage 1: Generating at 256x160 (8 steps)
+  Denoising A/V ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:00
+Loading spatial upsampler from /Users/kaede/.cache/huggingface/hub/models--prince-canuma--LTX-2-distilled/snapshots/60135212a1e96122922a15bf249356a3ff38cde0/ltx-2-spatial-upscaler-x2-1.0.safetensors...
+  Detected: mid_channels=1024, scale=2.0x, rational=False
+  Loaded 73 weights
+✓ Latents upsampled
+
+⚡ Stage 2: Refining at 512x320 (3 steps)
+  Denoising A/V ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:00
+
+🎞️  Decoding video...
+  Tiling (default): spatial=512px, temporal=64f
+✓ Using original input audio (A2V)
+✅ Saved audio to willy_ltx_a2v_smoke.wav
+✅ Saved video with audio to willy_ltx_a2v_smoke.mp4
+╭───────────────────────────────────────────╮
+│ 🎉 Done! Generated in 18.8s (0.38s/frame) │
+│ ✨ Peak memory: 37.18GB                   │
+╰───────────────────────────────────────────╯

@@ -1,0 +1,41 @@
+[generate] loading pipeline from ~/mlx-video/mlx-models/MiniMaxH3-Ref2VA-MLX-bf16...
+[generate] pipeline loaded (sampler=euler, shift_video=12.0)
+[generate] ref_image_latent shape: (1, 24, 1, 48, 32)
+[generate] sampling 33 frames at 512x768, 30 steps, seed=0...
+[H3] frame_count=39, latent_t=12, audio_t=65
+[H3] packed seq_len=5130
+[H3] step 1/30: sigma=1.0000, step=16.5s
+[H3] step 2/30: sigma=0.9971, step=11.2s
+[H3] step 3/30: sigma=0.9941, step=11.5s
+[H3] step 4/30: sigma=0.9908, step=12.9s
+[H3] step 5/30: sigma=0.9873, step=13.1s
+[H3] step 6/30: sigma=0.9836, step=13.0s
+[H3] step 7/30: sigma=0.9796, step=12.9s
+[H3] step 8/30: sigma=0.9753, step=12.8s
+[H3] step 9/30: sigma=0.9706, step=12.7s
+[H3] step 10/30: sigma=0.9655, step=13.1s
+[H3] step 11/30: sigma=0.9600, step=12.8s
+[H3] step 12/30: sigma=0.9540, step=12.7s
+[H3] step 13/30: sigma=0.9474, step=12.8s
+[H3] step 14/30: sigma=0.9401, step=12.7s
+[H3] step 15/30: sigma=0.9320, step=12.8s
+[H3] step 16/30: sigma=0.9231, step=12.9s
+[H3] step 17/30: sigma=0.9130, step=13.2s
+[H3] step 18/30: sigma=0.9017, step=13.5s
+[H3] step 19/30: sigma=0.8889, step=13.7s
+[H3] step 20/30: sigma=0.8742, step=13.3s
+[H3] step 21/30: sigma=0.8571, step=13.3s
+[H3] step 22/30: sigma=0.8372, step=13.0s
+[H3] step 23/30: sigma=0.8136, step=12.7s
+[H3] step 24/30: sigma=0.7850, step=12.7s
+[H3] step 25/30: sigma=0.7500, step=12.7s
+[H3] step 26/30: sigma=0.7059, step=12.6s
+[H3] step 27/30: sigma=0.6486, step=12.6s
+[H3] step 28/30: sigma=0.5714, step=12.5s
+[H3] step 29/30: sigma=0.4615, step=12.6s
+[H3] step 30/30: sigma=0.2927, step=12.5s
+[H3] decoding video...
+[H3] decoding audio...
+[generate] done: {'wall_time_s': 398.27040004730225, 'peak_rss_gb': 58783.21875, 'num_steps': 30, 'frame_count': 39, 'video_shape': (39, 768, 512, 3), 'audio_shape': (2, 52000), 'seq_len': 5130}
+[generate] muxing to /Users/kaede/tmp/h3_phase811_v1_512x768.mp4...
+[generate] wrote /Users/kaede/tmp/h3_phase811_v1_512x768.mp4  (134.7 KB)

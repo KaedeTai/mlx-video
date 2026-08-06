@@ -1,0 +1,20 @@
+libc++abi: terminating due to uncaught exception of type std::runtime_error: [METAL] Command buffer execution failed: Caused GPU Timeout Error (00000002:kIOGPUCommandBufferCallbackErrorTimeout)
+time: command terminated abnormally
+       25.43 real         2.70 user        18.74 sys
+         49702846464  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             4865410  page reclaims
+                  57  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                9731  voluntary context switches
+              242863  involuntary context switches
+        142303123646  instructions retired
+         89452879035  cycles elapsed
+         95052736016  peak memory footprint

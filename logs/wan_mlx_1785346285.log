@@ -1,0 +1,26 @@
+[96m============================================================
+  Wan2.2 Image-to-Video Generation (MLX, single-model)
+============================================================[0m
+[2m  Prompt: Dr. Wang speaking to camera in a medical office, subtle head movement
+  Image: /Users/kaede/movie/wang_wenchin/output/willy_first_frame.png
+  Neg prompt: 色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑...
+  Size: 704x384, Frames: 61
+  Steps: 40, Guide: 5.0, Shift: 5.0, Solver: unipc
+[0m
+[2m  Seed: 42[0m
+[2m  Latent shape: (48, 16, 24, 44)
+  Sequence length: 4224[0m
+
+[94mLoading T5 encoder...[0m
+[94mEncoding text...[0m
+[2m  T5 encoding: 10.5s[0m
+
+[94mEncoding input image...[0m
+[2m  Image encoding: 1.2s[0m
+
+[94mLoading transformer model(s)...[0m
+[2m  Models loaded: 0.8s[0m
+
+[92mDenoising (40 steps)...[0m
+Diffusion:   0%|          | 0/40 [00:00<?, ?it/s]Diffusion:   2%|▎         | 1/40 [00:02<01:56,  2.99s/it]Diffusion:   5%|▌         | 2/40 [00:04<01:31,  2.41s/it]Diffusion:   8%|▊         | 3/40 [00:07<01:22,  2.23s/it]Diffusion:  10%|█         | 4/40 [00:09<01:18,  2.17s/it]Diffusion:  12%|█▎        | 5/40 [00:11<01:16,  2.18s/it]Diffusion:  15%|█▌        | 6/40 [00:13<01:13,  2.15s/it]Diffusion:  18%|█▊        | 7/40 [00:15<01:11,  2.15s/it]/Users/kaede/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

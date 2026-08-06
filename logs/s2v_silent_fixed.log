@@ -1,0 +1,33 @@
+[96m============================================================
+  Wan2.2 Speech-to-Video (MLX, Phase-2)
+============================================================[0m
+[2m  Model dir: /Users/kaede/mlx-video/mlx-models/Wan2.2-S2V-14B-MLX
+  Prompt: A doctor at a desk speaking to camera, medium shot
+  Ref image: /Users/kaede/movie/wang_wenchin/output/willy_portrait.png
+  Audio: /Users/kaede/movie/wang_wenchin/output/silence.wav
+  Size: 512x288, Frames: 25
+  Steps: 20, Guide: (4.5, 4.5), Shift: 5.0[0m
+[2m  Seed: 42[0m
+
+[94mLoading T5 encoder...[0m
+[94mEncoding text...[0m
+[2m  T5 encoding: 3.2s[0m
+
+[94mEncoding reference image...[0m
+
+[94mExtracting wav2vec2 features...[0m
+[2m  wav2vec2: /Users/kaede/mlx-video/checkpoints/Wan2.2-S2V-14B/wav2vec2-large-xlsr-53-english[0m
+Loading weights:   0%|          | 0/422 [00:00<?, ?it/s]Loading weights: 100%|██████████| 422/422 [00:00<00:00, 24879.42it/s]
+
+[94mLoading S2V transformer...[0m
+[2m  Model loaded: 0.7s[0m
+
+[92mDenoising (20 steps)...[0m
+Diffusion:   0%|          | 0/20 [00:00<?, ?it/s]Diffusion:   5%|▌         | 1/20 [00:06<02:02,  6.44s/it]Diffusion:  10%|█         | 2/20 [00:13<01:58,  6.59s/it]Diffusion:  15%|█▌        | 3/20 [00:19<01:53,  6.70s/it]Diffusion:  20%|██        | 4/20 [00:26<01:48,  6.80s/it]Diffusion:  25%|██▌       | 5/20 [00:34<01:43,  6.90s/it]Diffusion:  30%|███       | 6/20 [00:41<01:40,  7.16s/it]Diffusion:  35%|███▌      | 7/20 [00:49<01:35,  7.34s/it]Diffusion:  40%|████      | 8/20 [00:56<01:29,  7.43s/it]Diffusion:  45%|████▌     | 9/20 [01:04<01:22,  7.52s/it]Diffusion:  50%|█████     | 10/20 [01:12<01:15,  7.59s/it]Diffusion:  55%|█████▌    | 11/20 [01:20<01:08,  7.61s/it]Diffusion:  60%|██████    | 12/20 [01:27<01:00,  7.62s/it]Diffusion:  65%|██████▌   | 13/20 [01:35<00:53,  7.62s/it]Diffusion:  70%|███████   | 14/20 [01:43<00:45,  7.63s/it]Diffusion:  75%|███████▌  | 15/20 [01:50<00:38,  7.67s/it]Diffusion:  80%|████████  | 16/20 [01:58<00:30,  7.73s/it]Diffusion:  85%|████████▌ | 17/20 [02:06<00:23,  7.77s/it]Diffusion:  90%|█████████ | 18/20 [02:14<00:15,  7.84s/it]Diffusion:  95%|█████████▌| 19/20 [02:22<00:07,  7.92s/it]Diffusion: 100%|██████████| 20/20 [02:30<00:00,  7.99s/it]Diffusion: 100%|██████████| 20/20 [02:30<00:00,  7.54s/it]
+[2m  Denoising: 150.8s[0m
+
+[94mDecoding with VAE...[0m
+[2m  VAE decode: 3.0s[0m
+
+[92m✓ Video saved to /Users/kaede/movie/wang_wenchin/output/willy_wan_s2v_silent_fixed.mp4[0m
+[2m  Total time: 159.6s[0m

@@ -1,0 +1,6 @@
+Loading weights:   0%|          | 0/422 [00:00<?, ?it/s]Loading weights: 100%|██████████| 422/422 [00:00<00:00, 26816.09it/s]
+step 0 tv=999.0 std=0.9960
+step 5 tv=937.0 std=0.9857
+step 10 tv=833.0 std=0.9750
+step 15 tv=624.0 std=0.9814
+saved /Users/kaede/movie/wang_wenchin/output/willy_wan_s2v_audio_noref.mp4

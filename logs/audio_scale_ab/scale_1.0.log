@@ -1,0 +1,44 @@
+[start 2026-07-31T15:31:56+08:00] scale=1.0
+[96m============================================================
+  Wan2.2 Speech-to-Video (MLX, Phase-2)
+============================================================[0m
+[2m  Model dir: /Users/kaede/mlx-video/mlx-models/Wan2.2-S2V-14B-MLX-int4
+  Prompt: A man speaking to camera, medium close-up, cinematic lighting, natural expressions
+  Ref image: /Users/kaede/movie/wang_wenchin/output/willy_portrait.png
+  Audio: /Users/kaede/movie/wang_wenchin/output/willy_hello_3s.wav
+  Size: 704x384, Frames: 49
+  Steps: 40, Guide: (4.5, 4.5), Shift: 5.0
+  Audio scale: 1.0[0m
+[2m  Seed: 42[0m
+
+[94mLoading T5 encoder...[0m
+[94mEncoding text...[0m
+[2m  T5 encoding: 4.7s[0m
+
+[94mEncoding reference image...[0m
+
+[94mExtracting wav2vec2 features...[0m
+[2m  wav2vec2: jonatasgrosman/wav2vec2-large-xlsr-53-english[0m
+Loading weights:   0%|          | 0/422 [00:00<?, ?it/s]Loading weights: 100%|██████████| 422/422 [00:00<00:00, 4613.13it/s]
+[1mWav2Vec2Model LOAD REPORT[0m from: jonatasgrosman/wav2vec2-large-xlsr-53-english
+Key            | Status     |  | 
+---------------+------------+--+-
+lm_head.weight | UNEXPECTED |  | 
+lm_head.bias   | UNEXPECTED |  | 
+
+[3mNotes:
+- UNEXPECTED[3m	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.[0m
+
+[94mLoading S2V transformer...[0m
+[2m  Model loaded: 1.5s[0m
+
+[92mDenoising (40 steps)...[0m
+Diffusion:   0%|          | 0/40 [00:00<?, ?it/s]Diffusion:   2%|▎         | 1/40 [02:40<1:44:12, 160.32s/it]Diffusion:   5%|▌         | 2/40 [03:39<1:03:49, 100.79s/it]Diffusion:   8%|▊         | 3/40 [04:39<50:32, 81.97s/it]   Diffusion:  10%|█         | 4/40 [05:38<43:58, 73.29s/it]Diffusion:  12%|█▎        | 5/40 [06:38<39:56, 68.47s/it]Diffusion:  15%|█▌        | 6/40 [07:38<37:02, 65.37s/it]Diffusion:  18%|█▊        | 7/40 [08:38<35:00, 63.64s/it]Diffusion:  20%|██        | 8/40 [11:26<51:40, 96.90s/it]Diffusion:  22%|██▎       | 9/40 [14:13<1:01:23, 118.81s/it]Diffusion:  25%|██▌       | 10/40 [23:58<2:11:21, 262.72s/it]Diffusion:  28%|██▊       | 11/40 [27:32<1:59:46, 247.80s/it]Diffusion:  30%|███       | 12/40 [28:12<1:26:05, 184.50s/it]Diffusion:  32%|███▎      | 13/40 [28:51<1:03:16, 140.60s/it]Diffusion:  35%|███▌      | 14/40 [29:33<48:02, 110.86s/it]  Diffusion:  38%|███▊      | 15/40 [30:17<37:44, 90.58s/it] Diffusion:  40%|████      | 16/40 [31:00<30:33, 76.42s/it]Diffusion:  42%|████▎     | 17/40 [31:44<25:30, 66.54s/it]Diffusion:  45%|████▌     | 18/40 [32:28<21:51, 59.62s/it]Diffusion:  48%|████▊     | 19/40 [33:11<19:11, 54.82s/it]Diffusion:  50%|█████     | 20/40 [43:59<1:17:37, 232.86s/it]Diffusion:  52%|█████▎    | 21/40 [52:10<1:38:17, 310.38s/it]Diffusion:  55%|█████▌    | 22/40 [53:28<1:12:12, 240.68s/it]Diffusion:  57%|█████▊    | 23/40 [54:07<51:02, 180.13s/it]  Diffusion:  60%|██████    | 24/40 [54:46<36:43, 137.69s/it]Diffusion:  62%|██████▎   | 25/40 [55:28<27:13, 108.93s/it]Diffusion:  65%|██████▌   | 26/40 [56:12<20:54, 89.58s/it] Diffusion:  68%|██████▊   | 27/40 [56:57<16:28, 76.05s/it]Diffusion:  70%|███████   | 28/40 [57:40<13:15, 66.32s/it]Diffusion:  72%|███████▎  | 29/40 [58:24<10:54, 59.52s/it]Diffusion:  75%|███████▌  | 30/40 [59:08<09:07, 54.78s/it]Diffusion:  78%|███████▊  | 31/40 [59:52<07:43, 51.54s/it]Diffusion:  80%|████████  | 32/40 [1:00:36<06:36, 49.52s/it]Diffusion:  82%|████████▎ | 33/40 [1:01:22<05:38, 48.31s/it]Diffusion:  85%|████████▌ | 34/40 [1:02:08<04:46, 47.69s/it]Diffusion:  88%|████████▊ | 35/40 [1:02:54<03:56, 47.29s/it]Diffusion:  90%|█████████ | 36/40 [1:03:40<03:07, 46.76s/it]Diffusion:  92%|█████████▎| 37/40 [1:04:27<02:20, 46.74s/it]Diffusion:  95%|█████████▌| 38/40 [1:05:13<01:33, 46.58s/it]Diffusion:  98%|█████████▊| 39/40 [1:05:59<00:46, 46.51s/it]Diffusion: 100%|██████████| 40/40 [1:06:45<00:00, 46.42s/it]Diffusion: 100%|██████████| 40/40 [1:06:45<00:00, 100.15s/it]
+[2m  Denoising: 4005.9s[0m
+
+[94mDecoding with VAE...[0m
+[2m  VAE decode: 25.5s[0m
+
+[92m✓ Video saved to /Users/kaede/movie/wang_wenchin/output/willy_audio_scale_1.0.mp4[0m
+[2m  Total time: 4044.0s[0m
+[end 2026-07-31T16:39:27+08:00] scale=1.0

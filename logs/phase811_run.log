@@ -1,0 +1,105 @@
+=== Phase 8.11-1 sample: spatial tiling ON (default post-fix) ===
+[generate] loading pipeline from ~/mlx-video/mlx-models/MiniMaxH3-Ref2VA-MLX-bf16...
+[generate] pipeline loaded (sampler=euler, shift_video=12.0)
+[generate] ref_image_latent shape: (1, 24, 1, 24, 24)
+[generate] sampling 33 frames at 384x384, 30 steps, seed=0...
+[H3] frame_count=39, latent_t=12, audio_t=65
+[H3] packed seq_len=2010
+[H3] step 1/30: sigma=1.0000, step=18.6s
+[H3] step 2/30: sigma=0.9971, step=8.6s
+[H3] step 3/30: sigma=0.9941, step=3.6s
+[H3] step 4/30: sigma=0.9908, step=3.8s
+[H3] step 5/30: sigma=0.9873, step=4.0s
+[H3] step 6/30: sigma=0.9836, step=4.1s
+[H3] step 7/30: sigma=0.9796, step=4.2s
+[H3] step 8/30: sigma=0.9753, step=4.2s
+[H3] step 9/30: sigma=0.9706, step=5.0s
+[H3] step 10/30: sigma=0.9655, step=5.4s
+[H3] step 11/30: sigma=0.9600, step=5.5s
+[H3] step 12/30: sigma=0.9540, step=5.4s
+[H3] step 13/30: sigma=0.9474, step=5.2s
+[H3] step 14/30: sigma=0.9401, step=5.2s
+[H3] step 15/30: sigma=0.9320, step=5.1s
+[H3] step 16/30: sigma=0.9231, step=5.2s
+[H3] step 17/30: sigma=0.9130, step=5.3s
+[H3] step 18/30: sigma=0.9017, step=5.4s
+[H3] step 19/30: sigma=0.8889, step=5.7s
+[H3] step 20/30: sigma=0.8742, step=5.6s
+[H3] step 21/30: sigma=0.8571, step=5.5s
+[H3] step 22/30: sigma=0.8372, step=5.7s
+[H3] step 23/30: sigma=0.8136, step=5.7s
+[H3] step 24/30: sigma=0.7850, step=5.8s
+[H3] step 25/30: sigma=0.7500, step=5.7s
+[H3] step 26/30: sigma=0.7059, step=5.8s
+[H3] step 27/30: sigma=0.6486, step=5.7s
+[H3] step 28/30: sigma=0.5714, step=5.7s
+[H3] step 29/30: sigma=0.4615, step=5.7s
+[H3] step 30/30: sigma=0.2927, step=5.7s
+[H3] decoding video...
+[H3] decoding audio...
+[generate] done: {'wall_time_s': 181.56718587875366, 'peak_rss_gb': 30980.421875, 'num_steps': 30, 'frame_count': 39, 'video_shape': (39, 384, 384, 3), 'audio_shape': (2, 52000), 'seq_len': 2010}
+[generate] muxing to /Users/kaede/tmp/h3_phase811_v1_sample.mp4...
+[generate] wrote /Users/kaede/tmp/h3_phase811_v1_sample.mp4  (72.4 KB)
+
+=== Phase 8.11-3 sample: dump DiT latent for FFT diagnostic ===
+[generate] loading pipeline from ~/mlx-video/mlx-models/MiniMaxH3-Ref2VA-MLX-bf16...
+[generate] pipeline loaded (sampler=euler, shift_video=12.0)
+[generate] ref_image_latent shape: (1, 24, 1, 24, 24)
+[generate] sampling 33 frames at 384x384, 30 steps, seed=0...
+[H3] frame_count=39, latent_t=12, audio_t=65
+[H3] packed seq_len=2010
+[H3] step 1/30: sigma=1.0000, step=12.0s
+[H3] step 2/30: sigma=0.9971, step=10.2s
+[H3] step 3/30: sigma=0.9941, step=6.0s
+[H3] step 4/30: sigma=0.9908, step=10.5s
+[H3] step 5/30: sigma=0.9873, step=6.8s
+[H3] step 6/30: sigma=0.9836, step=5.6s
+[H3] step 7/30: sigma=0.9796, step=5.4s
+[H3] step 8/30: sigma=0.9753, step=5.4s
+[H3] step 9/30: sigma=0.9706, step=5.4s
+[H3] step 10/30: sigma=0.9655, step=5.4s
+[H3] step 11/30: sigma=0.9600, step=5.4s
+[H3] step 12/30: sigma=0.9540, step=5.4s
+[H3] step 13/30: sigma=0.9474, step=5.4s
+[H3] step 14/30: sigma=0.9401, step=5.4s
+[H3] step 15/30: sigma=0.9320, step=5.7s
+[H3] step 16/30: sigma=0.9231, step=6.8s
+[H3] step 17/30: sigma=0.9130, step=5.5s
+[H3] step 18/30: sigma=0.9017, step=5.5s
+[H3] step 19/30: sigma=0.8889, step=5.4s
+[H3] step 20/30: sigma=0.8742, step=5.5s
+[H3] step 21/30: sigma=0.8571, step=5.6s
+[H3] step 22/30: sigma=0.8372, step=5.6s
+[H3] step 23/30: sigma=0.8136, step=5.5s
+[H3] step 24/30: sigma=0.7850, step=5.6s
+[H3] step 25/30: sigma=0.7500, step=5.5s
+[H3] step 26/30: sigma=0.7059, step=5.5s
+[H3] step 27/30: sigma=0.6486, step=5.5s
+[H3] step 28/30: sigma=0.5714, step=5.5s
+[H3] step 29/30: sigma=0.4615, step=5.5s
+[H3] step 30/30: sigma=0.2927, step=5.5s
+[H3] dumped DiT latent to /Users/kaede/tmp/h3_phase811_v3_latent.npy  (shape=(1, 24, 12, 24, 24))
+[H3] decoding video...
+[H3] decoding audio...
+[generate] done: {'wall_time_s': 193.6960859298706, 'peak_rss_gb': 58253.421875, 'num_steps': 30, 'frame_count': 39, 'video_shape': (39, 384, 384, 3), 'audio_shape': (2, 52000), 'seq_len': 2010}
+[generate] muxing to /Users/kaede/tmp/h3_phase811_v3_sample.mp4...
+[generate] wrote /Users/kaede/tmp/h3_phase811_v3_sample.mp4  (72.4 KB)
+
+=== FFT report ===
+[fft] latent shape: B=1, C=24, T=12, H_lat=24, W_lat=24
+[fft] value stats: mean=0.0720, std=1.0912, |max|=3.9275
+
+[fft] pixel-space grid diagnostic (peak ratio at fx=1/p_px):
+   period_px fx_col_idx  col_ratio fy_row_idx  row_ratio
+Traceback (most recent call last):
+  File "/Users/kaede/mlx-video/scripts/h3/analyze_dit_latent.py", line 172, in <module>
+    main()
+  File "/Users/kaede/mlx-video/scripts/h3/analyze_dit_latent.py", line 165, in main
+    latent_fft_report(latent)
+  File "/Users/kaede/mlx-video/scripts/h3/analyze_dit_latent.py", line 91, in latent_fft_report
+    col_r = peak_ratio_1d(col_spec, col_idx)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kaede/mlx-video/scripts/h3/analyze_dit_latent.py", line 67, in peak_ratio_1d
+    return float(spec_1d[target_idx] / (spec_1d.mean() + 1e-9))
+                 ~~~~~~~^^^^^^^^^^^^
+IndexError: index 24 is out of bounds for axis 0 with size 24

@@ -1,0 +1,39 @@
+[start 2026-07-31T15:06:55+08:00] scale=1.0
+[96m============================================================
+  Wan2.2 Speech-to-Video (MLX, Phase-2)
+============================================================[0m
+[2m  Model dir: /Users/kaede/mlx-video/mlx-models/Wan2.2-S2V-14B-MLX-int4
+  Prompt: A man speaking to camera, medium close-up, cinematic lighting, natural expressions
+  Ref image: /Users/kaede/movie/wang_wenchin/output/willy_portrait.png
+  Audio: /Users/kaede/movie/wang_wenchin/output/willy_hello_3s.wav
+  Size: 704x384, Frames: 49
+  Steps: 40, Guide: (4.5, 4.5), Shift: 5.0
+  Audio scale: 1.0[0m
+[2m  Seed: 42[0m
+
+[94mLoading T5 encoder...[0m
+[94mEncoding text...[0m
+[2m  T5 encoding: 5.0s[0m
+
+[94mEncoding reference image...[0m
+
+[94mExtracting wav2vec2 features...[0m
+[2m  wav2vec2: jonatasgrosman/wav2vec2-large-xlsr-53-english[0m
+Loading weights:   0%|          | 0/422 [00:00<?, ?it/s]Loading weights: 100%|██████████| 422/422 [00:00<00:00, 23262.49it/s]
+[1mWav2Vec2Model LOAD REPORT[0m from: jonatasgrosman/wav2vec2-large-xlsr-53-english
+Key            | Status     |  | 
+---------------+------------+--+-
+lm_head.weight | UNEXPECTED |  | 
+lm_head.bias   | UNEXPECTED |  | 
+
+[3mNotes:
+- UNEXPECTED[3m	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.[0m
+
+[94mLoading S2V transformer...[0m
+[2m  Model loaded: 0.4s[0m
+
+[92mDenoising (40 steps)...[0m
+Diffusion:   0%|          | 0/40 [00:00<?, ?it/s]Diffusion:  15%|█▌        | 6/40 [04:11<26:36, 46.94s/it]Diffusion:   2%|▎         | 1/40 [01:25<55:32, 85.45s/it]Diffusion:  18%|█▊        | 7/40 [05:34<32:14, 58.61s/it]Diffusion:   5%|▌         | 2/40 [02:52<54:37, 86.26s/it]Diffusion:  20%|██        | 8/40 [06:59<35:46, 67.07s/it]Diffusion:   8%|▊         | 3/40 [04:20<53:40, 87.05s/it]Diffusion:  22%|██▎       | 9/40 [08:26<37:51, 73.27s/it]Diffusion:  10%|█         | 4/40 [05:48<52:34, 87.64s/it]Diffusion:  25%|██▌       | 10/40 [09:55<39:00, 78.01s/it]Diffusion:  12%|█▎        | 5/40 [07:19<51:41, 88.61s/it]Diffusion:  28%|██▊       | 11/40 [11:22<39:06, 80.91s/it]Diffusion:  15%|█▌        | 6/40 [08:49<50:28, 89.07s/it]Diffusion:  30%|███       | 12/40 [12:50<38:45, 83.06s/it]Diffusion:  18%|█▊        | 7/40 [13:44<1:26:05, 156.53s/it]/Users/kaede/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+Diffusion:  20%|██        | 8/40 [22:11<2:22:54, 267.96s/it]/Users/kaede/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
