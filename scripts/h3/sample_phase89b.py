@@ -320,6 +320,24 @@ def main():
                     help="v18 debug: print vm_stat snapshot + delta around each "
                          "major stage (ref encoding, DiT sampling, video decode, "
                          "audio decode, mux). Complements existing per-stage logs.")
+    # v19 260807 pixel-domain post-decode de-flicker (P4 winner).
+    # Opt-in: runs after mux, rewrites the mp4 in-place; original is preserved
+    # as <output>.pre_deflicker.mp4. Zero effect on DiT / VAE / audio.
+    ap.add_argument("--deflicker", action="store_true",
+                    help="v19: run pixel-domain post-decode de-flicker on the "
+                         "output mp4 (P4 winner: removes VAE period-5 flicker). "
+                         "Original preserved as *.pre_deflicker.mp4.")
+    ap.add_argument("--deflicker-method", choices=["L", "G"], default="L",
+                    help="v19 de-flicker method: L=local illumination (default), "
+                         "G=global scalar.")
+    ap.add_argument("--deflicker-alpha", type=float, default=1.0,
+                    help="v19 de-flicker correction strength (default 1.0).")
+    ap.add_argument("--deflicker-sigma-t", type=float, default=2.5,
+                    help="v19 de-flicker temporal Gaussian sigma in frames "
+                         "(default 2.5).")
+    ap.add_argument("--deflicker-sigma-s", type=float, default=40.0,
+                    help="v19 de-flicker spatial illumination blur sigma in "
+                         "px, method L only (default 40).")
     args = ap.parse_args()
 
     _log(f"mem(start): {_mem_snapshot()}")
@@ -729,6 +747,54 @@ def main():
     with _StageTimer("mux", args.verbose_memory):
         _run_ffmpeg(video_np, audio_np, fps=24, sample_rate=32000, out_path=out_path)
     _log(f"wrote {out_path} ({out_path.stat().st_size / 1024:.1f} KB)")
+
+    # ---------- Stage 6: v19 pixel-domain post-decode de-flicker (opt-in) ----------
+    if args.deflicker:
+        if not out_path.exists() or out_path.suffix.lower() != ".mp4":
+            _log(f"[deflicker] WARNING: output {out_path} is missing or not .mp4 "
+                 f"-- skipping de-flicker.")
+        else:
+            # Preserve the original alongside the de-flickered result.
+            pre_path = out_path.with_suffix(".pre_deflicker.mp4")
+            try:
+                import shutil
+                shutil.copy2(out_path, pre_path)
+            except Exception as _e:
+                _log(f"[deflicker] WARNING: could not preserve original as "
+                     f"{pre_path}: {_e!r} -- proceeding anyway (in-place overwrite).")
+                pre_path = None
+
+            # Import lazily so a broken deflicker install doesn't kill DiT runs.
+            try:
+                import sys as _sys
+                _sys.path.insert(0, str(Path(__file__).parent))
+                from deflicker_video import deflicker_mp4
+            except Exception as _e:
+                _log(f"[deflicker] WARNING: import failed ({_e!r}) -- skipping.")
+            else:
+                _log(f"[deflicker] running method={args.deflicker_method} "
+                     f"alpha={args.deflicker_alpha} "
+                     f"sigma_t={args.deflicker_sigma_t} "
+                     f"sigma_s={args.deflicker_sigma_s} "
+                     f"(original preserved at {pre_path})")
+                t0 = time.time()
+                with _StageTimer("deflicker", args.verbose_memory):
+                    src = pre_path if pre_path is not None else out_path
+                    stats = deflicker_mp4(
+                        input_path=src,
+                        output_path=out_path,
+                        method=args.deflicker_method,
+                        alpha=args.deflicker_alpha,
+                        sigma_t=args.deflicker_sigma_t,
+                        sigma_s=args.deflicker_sigma_s,
+                        keep_audio=True,
+                        verbose=False,
+                    )
+                _log(f"[deflicker] done in {time.time()-t0:.1f}s: "
+                     f"luma2diff {stats['luma2diff_before']:.4f} -> "
+                     f"{stats['luma2diff_after']:.4f} "
+                     f"({stats['reduction_pct']:.1f}% reduction)")
+
     _log(f"mem(final): {_mem_snapshot()}")
 
 
