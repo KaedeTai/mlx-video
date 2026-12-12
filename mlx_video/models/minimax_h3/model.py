@@ -338,6 +338,7 @@ class MiniMaxH3Model(nn.Module):
                 aoff += n
         h = mx.concatenate(parts, axis=0)
 
+
         # ---- Time embedding (per-unique-t) ----
         t_vals = mx.array(unique_t, dtype=mx.float32)
         if self.use_adaln_curves:

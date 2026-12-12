@@ -27,7 +27,7 @@ import mlx.core as mx
 import numpy as np
 
 from .model import MiniMaxH3Model
-from .packed_layout import PackedLayout, RefBlock
+from .packed_layout import PackedLayout, RefBlock, Keyframe as _Keyframe
 from .scheduler import MiniMaxH3Scheduler
 
 
@@ -338,6 +338,8 @@ class H3Pipeline:
         ref_video_latents: Optional[List[mx.array]] = None,   # v17: multi-ref
         ref_audio_latents: Optional[List[mx.array]] = None,   # v17: multi-ref
         ref_video_audios: Optional[List[Optional[mx.array]]] = None,  # v17 sub5: paired audio per ref video (len must match ref_video_latents; None entries = no paired audio for that video)
+        keyframes: Optional[List[Any]] = None,
+        keyframe_latents: Optional[List[mx.array]] = None,
         verbose: bool = True,
         # Phase 8.11-3 diagnostic: dump the DiT-produced latent (post-denoise,
         # pre-VAE-decode) to this path as an npy file. Use with the
@@ -465,7 +467,7 @@ class H3Pipeline:
             rat = za.shape[-1]
             refs.append(RefBlock(kind="audio", ref_audio_t=rat))
             cond_audio_latents.append(za)
-        if refs:
+        if refs or keyframes:
             payload["refs"] = refs
             payload["cond_video_latents"] = cond_video_latents
             payload["cond_audio_latents"] = cond_audio_latents
@@ -478,10 +480,24 @@ class H3Pipeline:
             "paired_video_audios": sum(1 for za in ref_video_audios if za is not None),
         }
 
+        # v20 260808: keyframe cond latents get prepended.
+        if keyframes:
+            _kf_latents = list(keyframe_latents or [])
+            if len(_kf_latents) != len(keyframes):
+                raise ValueError(f"keyframe_latents length {len(_kf_latents)} != keyframes length {len(keyframes)}")
+            cond_video_latents = _kf_latents + cond_video_latents
+            if verbose:
+                print(f"[H3] keyframes: {len(keyframes)} anchor(s) ({[kf.resolved_frame_index for kf in keyframes]})")
+            # Rebind payload cond_video_latents to include kf latents (critical fix)
+            payload["cond_video_latents"] = cond_video_latents
+            payload["keyframes"] = keyframes
+            payload["frame_count"] = frame_count
         # Cache layout across steps
         layout = PackedLayout(
             text_len, latent_t, height // 16, width // 16, audio_t,
+            keyframes=keyframes,
             refs=refs if refs else None,
+            frame_count=frame_count,
         )
         payload["layout"] = layout
         # v17 260807 sub7/8: sequence-length estimate + safety guard.
@@ -688,7 +704,14 @@ def load_pipeline(
 
     model_root = Path(model_root).expanduser()
 
-    cfg = MiniMaxH3Config()
+    # Optional config.json overrides next to dit/model.safetensors
+    _cfg_kwargs = {}
+    _cfg_json = Path(model_root).expanduser() / "dit" / "config.json"
+    if _cfg_json.exists():
+        import json as _json
+        _cfg_kwargs = _json.load(open(_cfg_json))
+        print(f"[load_pipeline] loaded cfg overrides from {_cfg_json}: {_cfg_kwargs}")
+    cfg = MiniMaxH3Config(**_cfg_kwargs)
     dit = MiniMaxH3Model(cfg)
 
     # Detect Q4 checkpoint and re-quantize the empty model to match layout

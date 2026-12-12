@@ -18,6 +18,11 @@ Usage:
 
 from __future__ import annotations
 
+try:
+    from mlx_video.models.minimax_h3.packed_layout import Keyframe as _Keyframe
+except ImportError:
+    _Keyframe = None
+
 import argparse
 import gc
 import resource as _resource
@@ -254,6 +259,8 @@ def main():
     # exactly one still works identically to the old single-ref API.
     ap.add_argument("--ref-image", default=None, action="append",
                     help="Reference image (repeatable, up to 9 per Comfy).")
+    ap.add_argument("--start-image", default=None,
+                    help="v20: FL2VA first-frame anchor for chained shots.")
     ap.add_argument("--ref-video", default=None, action="append",
                     help="Reference video mp4 (repeatable, up to 3 per Comfy). "
                          "Encoded via video_vae as kind='video' RefBlock (audio track "
@@ -528,6 +535,20 @@ def main():
             return {"error": repr(e)}
 
     with _StageTimer("ref-encoding", args.verbose_memory):
+        # v20: encode start-image.
+        start_image_latent = None
+        if args.start_image:
+            from PIL import Image as _PILImage
+            _si_path = Path(args.start_image).expanduser()
+            _si_img = _PILImage.open(_si_path).convert("RGB").resize(
+                (args.width, args.height), _PILImage.LANCZOS)
+            _si_arr = np.asarray(_si_img, dtype=np.float32) / 255.0
+            _si_arr = _si_arr * 2.0 - 1.0
+            _si_arr = _si_arr.transpose(2, 0, 1)[None, :, None, :, :]
+            _si_x = mx.array(_si_arr)
+            start_image_latent = pipe.video_vae.encode(_si_x)
+            _log(f"start_image_latent ({_si_path.name}) shape: {start_image_latent.shape}")
+
         # v17 multiref: encode every image ref into ref_image_latents list.
         ref_image_latents = []
         if ref_image_paths:
@@ -725,6 +746,8 @@ def main():
             width=args.width, height=args.height, length=args.length,
             num_steps=args.num_steps, seed=args.seed,
             ref_image_latents=ref_image_latents,
+            keyframes=[_Keyframe(resolved_frame_index=0)] if start_image_latent is not None else None,
+            keyframe_latents=[start_image_latent] if start_image_latent is not None else None,
             ref_video_latents=ref_video_latents,
             ref_audio_latents=ref_audio_latents,
             ref_video_audios=(ref_video_audio_latents

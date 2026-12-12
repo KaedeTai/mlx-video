@@ -51,6 +51,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--src", default="~/mlx-video/mlx-models/MiniMaxH3-Ref2VA-MLX-bf16")
     ap.add_argument("--dst", default="~/mlx-video/mlx-models/MiniMaxH3-Ref2VA-MLX-Q4")
+    ap.add_argument("--adaln-curve-grid", type=int, default=None, help="Set for pruned FL2VA checkpoints (e.g. 1025)")
+    ap.add_argument("--time-embed-dim", type=int, default=None, help="Override time_embed_dim (e.g. 8 for pruned)")
     ap.add_argument("--bits", type=int, default=4)
     ap.add_argument("--group-size", type=int, default=64)
     args = ap.parse_args()
@@ -64,9 +66,14 @@ def main():
 
     print(f"[quantize] loading bf16 DiT from {dit_src} ...")
     t0 = time.time()
-    cfg = MiniMaxH3Config()
+    cfg_overrides = {}
+    if args.adaln_curve_grid is not None:
+        cfg_overrides["adaln_curve_grid"] = args.adaln_curve_grid
+    if args.time_embed_dim is not None:
+        cfg_overrides["time_embed_dim"] = args.time_embed_dim
+    cfg = MiniMaxH3Config(**cfg_overrides)
     model = MiniMaxH3Model(cfg)
-    model.load_weights(str(dit_src))
+    model.load_weights(str(dit_src), strict=False)
     print(f"[quantize] loaded in {time.time()-t0:.1f}s")
 
     # Count params before
